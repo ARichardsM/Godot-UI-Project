@@ -2,6 +2,7 @@ using Godot;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+//using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
@@ -9,6 +10,9 @@ using System.Xml.Linq;
 
 public partial class RelationScript : Control
 {
+    //Maximum number of repeat names checked
+    const int MAX_REPEATS = 4;
+
     // Control Child Nodes
     class page
     {
@@ -29,7 +33,7 @@ public partial class RelationScript : Control
         bool[,] stableRelations;
         int[,] personaRelations;
 
-        // On grid button press
+        /// <summary> On grid button press. </summary>
         public void ContainerButtonPressed(int ID)
         {
             // Find which button was selected based it's set ID
@@ -40,28 +44,56 @@ public partial class RelationScript : Control
             name.Text = Global.Data.roster[left].name + " - " + Global.Data.roster[right].name;
         }
 
+        /// <summary> Loads the stable relations. </summary>
         public void LoadStable()
         {
+            // Recreate the stable array
             stableRelations = new bool[Global.Data.roster.Count, Global.Data.roster.Count];
 
+            //Compare every member in every group
             foreach (var group in Global.Data.groups)
             {
                 for (int left = 0; left < group.member.Count; left++)
                 {
-                    // Skip if member isn't in the roster
-                    int leftLoc = rosterNames.IndexOf(group.member[left]);
-                    if (leftLoc == -1)
+                    // Skip if left member isn't in the roster
+                    List<int> leftLoc = new List<int>();
+                    while (leftLoc.Count < MAX_REPEATS)
+                    {
+                        int col = rosterNames.IndexOf(group.member[left], leftLoc.LastOrDefault(-1) + 1);
+
+                        if (col == -1)
+                            break;
+
+                        leftLoc.Add(col);
+                    }
+                    if (leftLoc.Count == 0)
                         continue;
 
                     for (int right = 0; right < left; right++)
                     {
-                        // Skip if member isn't in the roster
-                        int rightLoc = rosterNames.IndexOf(group.member[right]);
-                        if (rightLoc == -1)
+                        // Skip if right member isn't in the roster
+                        List<int> rightLoc = new List<int>();
+                        while (rightLoc.Count < MAX_REPEATS)
+                        {
+                            int row = rosterNames.IndexOf(group.member[right], rightLoc.LastOrDefault(-1) + 1);
+
+                            if (row == -1)
+                                break;
+
+                            rightLoc.Add(row);
+                        }
+                        if (rightLoc.Count == 0)
                             continue;
 
-                        stableRelations[leftLoc, rightLoc] = true;
-                        stableRelations[rightLoc, leftLoc] = true;
+                        // For every persona found, mark them in the stable array
+                        foreach (int l in leftLoc)
+                        {
+                            foreach (int r in rightLoc)
+                            {
+                                stableRelations[l, r] = true;
+                                stableRelations[r, l] = true;
+                            }
+                        }
                     }
                 }
             }
@@ -69,6 +101,7 @@ public partial class RelationScript : Control
 
         public void LoadPersona(string fileAddress)
         {
+            // Recreate the persona array
             personaRelations = new int[Global.Data.roster.Count, Global.Data.roster.Count];
 
             // Read the data file
@@ -102,7 +135,7 @@ public partial class RelationScript : Control
 
                     // Skip if column member isn't in the roster
                     List<int> colLoc = new List<int>();
-                    while (colLoc.Count < 2)
+                    while (colLoc.Count < MAX_REPEATS)
                     {
                         int col = rosterNames.IndexOf(fileCols[i], colLoc.LastOrDefault(-1) + 1);
 
@@ -117,7 +150,7 @@ public partial class RelationScript : Control
 
                     // Skip if row member isn't in the roster
                     List<int> rowLoc = new List<int>();
-                    while (rowLoc.Count < 2)
+                    while (rowLoc.Count < MAX_REPEATS)
                     {
                         int row = rosterNames.IndexOf(fileRows[j], rowLoc.LastOrDefault(-1) + 1);
 
@@ -141,6 +174,7 @@ public partial class RelationScript : Control
             }
         }
 
+        /// <summary> Colours the grid buttons. </summary>
         public void PaintGrid()
         {
             // Same Stable (Negative, Neutral, Positive)
@@ -171,7 +205,7 @@ public partial class RelationScript : Control
             }
         }
 
-        // Prepare and add buttons to the grid container
+        /// <summary> Prepare and add buttons to the grid container </summary>
         public void ReadyGrid()
         {
             // Add a column for every persona
@@ -207,7 +241,7 @@ public partial class RelationScript : Control
         switch (buttonID)
         {
             case 0:
-                GD.Print("TBD: Wipe");
+                GD.Print("TBD: Randomize");
                 break;
             case 1:
                 GD.Print("TBD: Edit");

@@ -2,7 +2,6 @@ using Godot;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-//using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
@@ -13,7 +12,7 @@ public partial class RelationScript : Control
     //Maximum number of repeat names checked
     const int MAX_REPEATS = 4;
 
-    // Control Child Nodes
+    /// <summary> Control Child Nodes. </summary>
     class page
     {
         public Control self;
@@ -23,6 +22,7 @@ public partial class RelationScript : Control
         }
     }
 
+    /// <summary> View Page Handler. </summary>
     class viewPage : page
     {
         public Label name;
@@ -99,6 +99,7 @@ public partial class RelationScript : Control
             }
         }
 
+        /// <summary> Loads the persona relations. </summary>
         public void LoadPersona(string fileAddress)
         {
             // Recreate the persona array
@@ -109,10 +110,15 @@ public partial class RelationScript : Control
 
             // Split the string
             string[] fileCon = fileText.Split("\n");
+
+            // Determine rows
             string[] fileRows = fileCon[0].Trim('\r').Split(",").Skip(1).ToArray();
+
+            // Initialize Columns and Content
             List<string> fileCols = new List<string>();
             List<string> fileCont = new List<string>();
 
+            // Fill Columns and Content
             for (int i = 1; i < fileCon.Length; i++)
             {
                 string[] fileLine = fileCon[i].Split(",", 2);
@@ -124,20 +130,28 @@ public partial class RelationScript : Control
                 }
             }
 
-            for (int i = 0; i < fileCols.Count(); i++)
+            // For each line
+            for (int i = 0; i < fileRows.Length; i++)
             {
+                // Split the line by column
                 string[] value = fileCont[i].Split(",");
                 
-                for (int j = 0; j < fileRows.Length; j++)
+
+                // For each column
+                for (int j = 0; j < fileCols.Count(); j++)
                 {
-                    if (value[j] == "")
+                    // Skip if the value can't be parsed
+                    int relVal = 0;
+                    if (!int.TryParse(value[j], out relVal))
+                    {
                         continue;
+                    }
 
                     // Skip if column member isn't in the roster
                     List<int> colLoc = new List<int>();
                     while (colLoc.Count < MAX_REPEATS)
                     {
-                        int col = rosterNames.IndexOf(fileCols[i], colLoc.LastOrDefault(-1) + 1);
+                        int col = rosterNames.IndexOf(fileCols[j], colLoc.LastOrDefault(-1) + 1);
 
                         if (col == -1)
                             break;
@@ -152,7 +166,7 @@ public partial class RelationScript : Control
                     List<int> rowLoc = new List<int>();
                     while (rowLoc.Count < MAX_REPEATS)
                     {
-                        int row = rosterNames.IndexOf(fileRows[j], rowLoc.LastOrDefault(-1) + 1);
+                        int row = rosterNames.IndexOf(fileRows[i], rowLoc.LastOrDefault(-1) + 1);
 
                         if (row == -1)
                             break;
@@ -162,12 +176,13 @@ public partial class RelationScript : Control
                     if (rowLoc.Count == 0)
                         continue;
 
+                    // For every persona found, set their relation in the persona array
                     foreach (int row in rowLoc)
                     {
                         foreach (int col in colLoc)
                         {
-                            personaRelations[row, col] = int.Parse(value[j]);
-                            personaRelations[col, row] = int.Parse(value[j]);
+                            personaRelations[row, col] = relVal;
+                            personaRelations[col, row] = relVal;
                         }
                     }
                 }
@@ -180,7 +195,7 @@ public partial class RelationScript : Control
             // Same Stable (Negative, Neutral, Positive)
             Color[] sameStable = { new Color("Orange") * 3, new Color("Blue") * 3, new Color("Purple") * 3 };
             // Different Stable (Negative, Neutral, Positive)
-            Color[] diffStable = { new Color("Red") * 3, new Color(0,0,0), new Color("Green") * 3 };
+            Color[] diffStable = { new Color("Red") * 3, new Color(1,1,1), new Color("Green") * 3 };
 
             for (int left = 0; left < Global.Data.roster.Count; left++)
             {
@@ -196,7 +211,7 @@ public partial class RelationScript : Control
                         container.GetChild<Button>(locA).Modulate = sameStable[level];
                         container.GetChild<Button>(locB).Modulate = sameStable[level];
                     }
-                    else if (level != 1)
+                    else
                     {
                         container.GetChild<Button>(locA).Modulate = diffStable[level];
                         container.GetChild<Button>(locB).Modulate = diffStable[level];
@@ -205,7 +220,7 @@ public partial class RelationScript : Control
             }
         }
 
-        /// <summary> Prepare and add buttons to the grid container </summary>
+        /// <summary> Prepare and add buttons to the grid container. </summary>
         public void ReadyGrid()
         {
             // Add a column for every persona
@@ -234,17 +249,44 @@ public partial class RelationScript : Control
                 }
             }
         }
+
+        /// <summary> Randomize the relation grid without logic </summary>
+        public void SimpleRandom()
+        {
+            // For each relation
+            for (int right = 0; right < Global.Data.roster.Count; right++)
+            {
+                for (int left = 0; left < right; left++)
+                {
+                    // Randomize a shift of -1, 0 or 1
+                    var rand = new Random();
+                    int shift = rand.Next(-1, 2);
+
+                    // Adjust the relation
+                    int relVal = personaRelations[right, left] + shift;
+
+                    // Set the relation to the new value
+                    personaRelations[right, left] = relVal;
+                    personaRelations[left, right] = relVal;
+                }
+            }
+
+        }
     }
 
+    /// <summary> View Page Button Handler. </summary>
     public void ViewPageButtons(int buttonID)
     {
         switch (buttonID)
         {
             case 0:
-                GD.Print("TBD: Randomize");
+                vp.SimpleRandom();
+                vp.PaintGrid();
                 break;
             case 1:
                 GD.Print("TBD: Edit");
+                vp.Visible(false);
+                ep.Visible(true);
                 break;
             case 2: // Exit
                 // Return to the main menu
@@ -252,26 +294,35 @@ public partial class RelationScript : Control
                 break;
         }
     }
-    class editPage : page
+    /// <summary> TBD: Edit Page Handler. </summary>
+    class EditPage : page
     {
     }
 
     // Declare Pages
     viewPage vp = new viewPage();
-    editPage ep = new editPage();
+    EditPage ep = new EditPage();
 
     // Called when the node enters the scene tree for the first time.
     public override void _Ready()
 	{
         // Initialize ViewPage Features
+        vp.self = GetNode<Control>("ViewMenu");
         vp.container = GetNode<GridContainer>("ViewMenu/DataBox/GridContainer");
         vp.name = GetNode<Label>("ViewMenu/Name");
+
+        // Initialize EditPage Features
+        ep.self = GetNode<Control>("EditMenu");
 
         // Run Initial ViewPage Functions
         vp.ReadyGrid();
         vp.LoadStable();
         Global.Data.SafeLoad("Input/RelationData.csv", vp.LoadPersona);
         vp.PaintGrid();
+
+        // Set initial visibility
+        vp.Visible(true);
+        ep.Visible(false);
     }
 
 }

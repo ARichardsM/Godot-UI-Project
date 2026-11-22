@@ -7,7 +7,7 @@ using System.Security.Cryptography.X509Certificates;
 
 public partial class MainScript : Node
 {
-    // Write the roster
+    /// <summary> Write the roster. </summary>
     private void writeRoster()
     {
         // Declare Recording Variables
@@ -68,7 +68,7 @@ public partial class MainScript : Node
         System.IO.File.WriteAllText("Output/Data.csv", outText);
     }
 
-    // Write the roster TBD: Depreciated Method
+    /// <summary> Write the roster. TBD: Depreciated Method. </summary>
     private void writeRosterOld()
     {
         // Declare Variables
@@ -136,7 +136,7 @@ public partial class MainScript : Node
         System.IO.File.WriteAllText("Output/Data.csv", outText);
     }
 
-    // Print the roster
+    /// <summary> Print the roster. </summary>
     private void printRoster()
     {
         foreach (var item in Global.Data.roster)
@@ -145,7 +145,7 @@ public partial class MainScript : Node
         }
     }
 
-    // Function for button presses
+    /// <summary> Function for button presses. </summary>
     public void ButtonPressed(int row,int col)
     {
         void topLayer()

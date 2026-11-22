@@ -9,6 +9,10 @@ font_size = 40
 [sub_resource type="LabelSettings" id="LabelSettings_fgk5q"]
 font_size = 20
 
+[sub_resource type="LabelSettings" id="LabelSettings_58670"]
+font_size = 20
+font_color = Color(0.625597, 0.625597, 0.625597, 1)
+
 [node name="Control" type="Control" unique_id=228469236]
 layout_mode = 3
 anchors_preset = 15
@@ -42,6 +46,7 @@ label_settings = SubResource("LabelSettings_fgk5q")
 horizontal_alignment = 1
 
 [node name="ViewMenu" type="Control" parent="." unique_id=573689410]
+visible = false
 anchors_preset = 0
 
 [node name="DataBox" type="ScrollContainer" parent="ViewMenu" unique_id=537230961]
@@ -90,8 +95,69 @@ text = "Exit"
 metadata/_edit_use_anchors_ = true
 
 [node name="EditMenu" type="Control" parent="." unique_id=371068290]
-visible = false
 anchors_preset = 0
+
+[node name="Options" type="VBoxContainer" parent="EditMenu" unique_id=1671311411]
+layout_mode = 0
+offset_left = -500.0
+offset_top = -200.0
+offset_right = 500.0
+offset_bottom = 200.0
+
+[node name="Header A" type="Label" parent="EditMenu/Options" unique_id=1181862601]
+layout_mode = 2
+text = "Aspects"
+label_settings = SubResource("LabelSettings_58670")
+
+[node name="Aspects" type="ScrollContainer" parent="EditMenu/Options" unique_id=661378679]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="EditMenu/Options/Aspects" unique_id=2137459068]
+layout_mode = 2
+text = "Ipsum"
+
+[node name="Header B" type="Label" parent="EditMenu/Options" unique_id=298838785]
+layout_mode = 2
+text = "Set Relation"
+label_settings = SubResource("LabelSettings_58670")
+
+[node name="AddMenu" type="HBoxContainer" parent="EditMenu/Options" unique_id=526511126]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Random" parent="EditMenu/Options/AddMenu" unique_id=508203515 instance=ExtResource("2_58670")]
+custom_minimum_size = Vector2(75, 30)
+layout_mode = 2
+size_flags_vertical = 4
+text = "Random"
+metadata/_edit_use_anchors_ = true
+
+[node name="Options" type="OptionButton" parent="EditMenu/Options/AddMenu" unique_id=1665629024]
+custom_minimum_size = Vector2(210, 30)
+layout_mode = 2
+size_flags_vertical = 4
+text_overrun_behavior = 3
+fit_to_longest_item = false
+
+[node name="Description" type="ScrollContainer" parent="EditMenu/Options/AddMenu" unique_id=1414998987]
+custom_minimum_size = Vector2(625, 50)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="EditMenu/Options/AddMenu/Description" unique_id=2078116646]
+custom_minimum_size = Vector2(625, 50)
+layout_mode = 2
+size_flags_vertical = 1
+text = "Ipsum"
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Button" parent="EditMenu/Options/AddMenu" unique_id=365067926 instance=ExtResource("2_58670")]
+custom_minimum_size = Vector2(75, 30)
+layout_mode = 2
+size_flags_vertical = 4
+text = "Add"
+metadata/_edit_use_anchors_ = true
 
 [connection signal="pressed" from="ViewMenu/ButtonContainer/Randomize" to="." method="ViewPageButtons" binds= [0]]
 [connection signal="pressed" from="ViewMenu/ButtonContainer/Edit" to="." method="ViewPageButtons" binds= [1]]

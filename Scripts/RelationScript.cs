@@ -28,6 +28,8 @@ public partial class RelationScript : Control
         public Label name;
         public GridContainer container;
 
+        public int[] SelectedIDs = new int[2];
+
         List<string> rosterNames = new List<string>();
 
         bool[,] stableRelations;
@@ -42,6 +44,10 @@ public partial class RelationScript : Control
 
             // Show the two characters (Row and Column)
             name.Text = Global.Data.roster[left].name + " - " + Global.Data.roster[right].name;
+
+            // Save the selected IDs
+            SelectedIDs[0] = left;
+            SelectedIDs[1] = right;
         }
 
         /// <summary> Loads the stable relations. </summary>
@@ -287,6 +293,7 @@ public partial class RelationScript : Control
                 GD.Print("TBD: Edit");
                 vp.Visible(false);
                 ep.Visible(true);
+                ep.LoadPersona(vp.SelectedIDs);
                 break;
             case 2: // Exit
                 // Return to the main menu
@@ -297,6 +304,19 @@ public partial class RelationScript : Control
     /// <summary> TBD: Edit Page Handler. </summary>
     class EditPage : page
     {
+        // Declare headers
+        public Label personaA;
+        public Label personaB;
+
+        // Declare aspect text boxes
+        public Label aspectsA;
+        public Label aspectsB;
+
+        public void LoadPersona(int[] ind)
+        {
+            personaA.Text = Global.Data.roster[ind[0]].name;
+            personaB.Text = Global.Data.roster[ind[1]].name;
+        }
     }
 
     // Declare Pages
@@ -313,6 +333,8 @@ public partial class RelationScript : Control
 
         // Initialize EditPage Features
         ep.self = GetNode<Control>("EditMenu");
+        ep.personaA = GetNode<Label>("EditMenu/Options/PersonaGrid/HeaderA");
+        ep.personaB = GetNode<Label>("EditMenu/Options/PersonaGrid/HeaderB");
 
         // Run Initial ViewPage Functions
         vp.ReadyGrid();

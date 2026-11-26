@@ -104,6 +104,38 @@ offset_top = -200.0
 offset_right = 500.0
 offset_bottom = 200.0
 
+[node name="PersonaGrid" type="GridContainer" parent="EditMenu/Options" unique_id=1498738819]
+layout_mode = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 2
+
+[node name="HeaderA" type="Label" parent="EditMenu/Options/PersonaGrid" unique_id=1147880505]
+layout_mode = 2
+text = "Aspects"
+label_settings = SubResource("LabelSettings_58670")
+
+[node name="HeaderB" type="Label" parent="EditMenu/Options/PersonaGrid" unique_id=615879882]
+layout_mode = 2
+text = "Aspects"
+label_settings = SubResource("LabelSettings_58670")
+
+[node name="AspectsA" type="ScrollContainer" parent="EditMenu/Options/PersonaGrid" unique_id=1936117602]
+custom_minimum_size = Vector2(500, 100)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="EditMenu/Options/PersonaGrid/AspectsA" unique_id=2091391022]
+layout_mode = 2
+text = "Ipsum"
+
+[node name="AspectsB" type="ScrollContainer" parent="EditMenu/Options/PersonaGrid" unique_id=183695595]
+custom_minimum_size = Vector2(500, 100)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="EditMenu/Options/PersonaGrid/AspectsB" unique_id=270715599]
+layout_mode = 2
+text = "Ipsum"
+
 [node name="Header A" type="Label" parent="EditMenu/Options" unique_id=1181862601]
 layout_mode = 2
 text = "Aspects"

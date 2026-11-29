@@ -9,11 +9,13 @@ using System.Reflection.PortableExecutable;
 using System.Runtime.CompilerServices;
 using static Global;
 
+/// <summary> Global Data And Functions. </summary>
 public partial class Global : Node
 {
-    // Create a global instance
+    /// <summary> All data stored globally. </summary>
     public static Global Data { get; private set; }
 
+    /// <summary> A persona/stable's properties TBD: Duplicate. </summary>
     public class trait
     {
         public string key;
@@ -26,6 +28,7 @@ public partial class Global : Node
         }
     }
 
+    /// <summary> A persona/stable's properties TBD: Duplicate. </summary>
     public class aspect
     {
         public string key;
@@ -38,6 +41,7 @@ public partial class Global : Node
         }
     }
 
+    /// <summary> A persona or entity. </summary>
     public class persona
     {
         public string name = "";
@@ -73,6 +77,7 @@ public partial class Global : Node
         }
     }
 
+    /// <summary> A stable or group of entites. </summary>
     public class stable
     {
         public string name;

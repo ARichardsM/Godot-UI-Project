@@ -5,7 +5,7 @@ using System.IO;
 
 public partial class PersonaScript : Node
 {
-    // Control Child Nodes
+    /// <summary> Control Child Nodes. </summary>
     class page
     {
         public Control self;
@@ -14,8 +14,8 @@ public partial class PersonaScript : Node
             self.Visible = isVisible;
         }
     }
-    
-    // ViewMenu Node
+
+    /// <summary> ViewMenu Node. </summary>
     class viewPage : page
     {
         public Label name;
@@ -90,7 +90,7 @@ public partial class PersonaScript : Node
         }
     }
 
-    // View Menu Node Buttons
+    /// <summary> View Menu Node Buttons. </summary>
     public void ViewPageButtonPressed(int buttonID)
     {
         switch (buttonID)
@@ -113,7 +113,7 @@ public partial class PersonaScript : Node
         }
     }
 
-    // PersonalityMenu Node
+    /// <summary> PersonalityMenu Node. </summary>
     class personalityPage : page
     {
         public LineEdit name;
@@ -134,7 +134,7 @@ public partial class PersonaScript : Node
         }
     }
 
-    // Personality Menu Node Buttons
+    /// <summary> Personality Menu Node Buttons. </summary>
     public void PersonalityPageButtonPressed(int buttonID)
     {
         switch (buttonID)
@@ -178,7 +178,7 @@ public partial class PersonaScript : Node
         }
     }
 
-    // SelectMenu Node
+    /// <summary> SelectMenu Node. </summary>
     class selectPage : page
     {
         public string name;
@@ -273,7 +273,7 @@ public partial class PersonaScript : Node
         }
     }
 
-    // Select Menu Node Buttons
+    /// <summary> Select Menu Node Buttons. </summary>
     public void SelectPageButtonPressed(int buttonID)
     {
         switch (buttonID)
@@ -310,7 +310,7 @@ public partial class PersonaScript : Node
         }
     }
 
-    // EditMenu Node
+    /// <summary> EditMenu Node. </summary>
     class editPage : page
     {
         public struct Aspect
@@ -465,7 +465,7 @@ public partial class PersonaScript : Node
         }
     }
 
-    // Edit Menu Node Buttons
+    /// <summary> Edit Menu Node Buttons. </summary>
     public void EditPageButtonPressed(int buttonID)
     {
         switch (buttonID)
@@ -498,13 +498,13 @@ public partial class PersonaScript : Node
         }
     }
 
-    // Edit Menu Node Buttons
+    /// <summary> Edit Menu Node Buttons. </summary>
     public void EditPageOptionChanged(int _)
     {
         ep.loadAddDescription();
     }
 
-    // Edit Menu Node Buttons
+    /// <summary> Edit Menu Node Buttons. </summary>
     public void EditPageOptionChanged(int _, bool isAdd)
     {
         ep.loadAddDescription();

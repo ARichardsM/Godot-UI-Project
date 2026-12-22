@@ -32,8 +32,8 @@ public partial class RelationScript : Control
 
         List<string> rosterNames = new List<string>();
 
-        bool[,] stableRelations;
-        int[,] personaRelations;
+        public bool[,] stableRelations;
+        public int[,] personaRelations;
 
         /// <summary> On grid button press. </summary>
         public void ContainerButtonPressed(int ID)
@@ -293,7 +293,7 @@ public partial class RelationScript : Control
                 GD.Print("TBD: Edit");
                 vp.Visible(false);
                 ep.Visible(true);
-                ep.LoadPersona(vp.SelectedIDs);
+                ep.LoadPersona(vp.SelectedIDs, vp.personaRelations[vp.SelectedIDs[0], vp.SelectedIDs[1]], vp.stableRelations[vp.SelectedIDs[0], vp.SelectedIDs[1]]);
                 break;
             case 2: // Exit
                 // Return to the main menu
@@ -308,14 +308,24 @@ public partial class RelationScript : Control
         public Label personaA;
         public Label personaB;
 
+        public Label relationLabel;
+
         // Declare aspect text boxes
         public Label aspectsA;
         public Label aspectsB;
 
-        public void LoadPersona(int[] ind)
+        /// <summary> Load the Personas' information into the display. </summary>
+        public void LoadPersona(int[] ind, int rel, bool stable)
         {
             personaA.Text = Global.Data.roster[ind[0]].name;
             personaB.Text = Global.Data.roster[ind[1]].name;
+
+            if (stable)
+                relationLabel.Text = "Same Stable Level: " + rel;
+            else
+                relationLabel.Text = "Level: " + rel;
+
+
         }
     }
 
@@ -335,6 +345,7 @@ public partial class RelationScript : Control
         ep.self = GetNode<Control>("EditMenu");
         ep.personaA = GetNode<Label>("EditMenu/Options/PersonaGrid/HeaderA");
         ep.personaB = GetNode<Label>("EditMenu/Options/PersonaGrid/HeaderB");
+        ep.relationLabel = GetNode<Label>("EditMenu/Options/CurrentHeader");
 
         // Run Initial ViewPage Functions
         vp.ReadyGrid();

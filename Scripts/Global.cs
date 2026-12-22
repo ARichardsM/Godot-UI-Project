@@ -96,7 +96,7 @@ public partial class Global : Node
         }
     }
 
-    // Read and prepare the Directory Database
+    /// <summary> Read and prepare the Directory Database </summary>
     private void readDirectory(string fileAddress)
     {
         // Pull input directories and nested files
@@ -146,7 +146,7 @@ public partial class Global : Node
         }
     }
 
-    // Read and prepare the Entity Database
+    /// <summary> Read and prepare the Entity Database </summary>
     private void LoadGroup(string fileAddress)
     {
         // Read the data file
@@ -200,7 +200,7 @@ public partial class Global : Node
         }
     }
 
-    // Read and prepare the Entity Database
+    /// <summary> Read and prepare the Entity Database </summary>
     private void LoadPersona(string fileAddress)
     {
         // Read the data file
@@ -241,7 +241,7 @@ public partial class Global : Node
         }
     }
 
-    // Read and prepare the Entity Database (No Header)
+    /// <summary> Read and prepare the Entity Database (No Header) </summary>
     private void LoadPersonaHeaderless(string fileAddress)
     {
         // Read the data file
@@ -288,7 +288,7 @@ public partial class Global : Node
         }
     }
 
-    // Load within a try-catch
+    /// <summary> Load within a try-catch </summary>
     public void SafeLoad(string arg, Action<string> loadFunction)
     {
         try
@@ -307,6 +307,7 @@ public partial class Global : Node
         }
     }
 
+    /// <summary> TBD: Verify a stable is valid (Move to StableScript) </summary>
     public void verifyStableMembers()
     {
         List<string> validNames = new List<string>();

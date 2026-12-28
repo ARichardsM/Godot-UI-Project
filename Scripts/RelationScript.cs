@@ -278,6 +278,14 @@ public partial class RelationScript : Control
             }
 
         }
+
+        /// <summary> On grid button press. </summary>
+        public void AlterGrid(int newLevel)
+        {
+            // Alter the grid
+            personaRelations[SelectedIDs[0], SelectedIDs[1]] = newLevel;
+            personaRelations[SelectedIDs[1], SelectedIDs[0]] = newLevel;
+        }
     }
 
     /// <summary> View Page Button Handler. </summary>
@@ -285,12 +293,11 @@ public partial class RelationScript : Control
     {
         switch (buttonID)
         {
-            case 0:
+            case 0: // Randomize
                 vp.SimpleRandom();
                 vp.PaintGrid();
                 break;
-            case 1:
-                GD.Print("TBD: Edit");
+            case 1: // Edit
                 vp.Visible(false);
                 ep.Visible(true);
                 ep.LoadPersona(vp.SelectedIDs, vp.personaRelations[vp.SelectedIDs[0], vp.SelectedIDs[1]], vp.stableRelations[vp.SelectedIDs[0], vp.SelectedIDs[1]]);
@@ -314,11 +321,28 @@ public partial class RelationScript : Control
         public Label aspectsA;
         public Label aspectsB;
 
+        public OptionButton setRelationButton;
+        public Label setRelation;
+
+        public int[] relationLevels = { -3, -2, -1, 0, 1, 2, 3 };
+
+        public void setEditPage()
+        {
+            foreach (int num in relationLevels)
+            {
+                setRelationButton.AddItem(num.ToString());
+            }
+            setRelationButton.Selected = -1;
+        }
+
         /// <summary> Load the Personas' information into the display. </summary>
         public void LoadPersona(int[] ind, int rel, bool stable)
         {
             personaA.Text = Global.Data.roster[ind[0]].name;
             personaB.Text = Global.Data.roster[ind[1]].name;
+
+            aspectsA.Text = Global.Data.roster[ind[0]].outputTraits();
+            aspectsB.Text = Global.Data.roster[ind[1]].outputTraits();
 
             if (stable)
                 relationLabel.Text = "Same Stable Level: " + rel;
@@ -327,6 +351,50 @@ public partial class RelationScript : Control
 
 
         }
+
+        /// <summary> Load the description. </summary>
+        public void LoadDescription()
+        {
+            if (setRelationButton.Selected < 3)
+                setRelation.Text = "Negative";
+            else if (setRelationButton.Selected > 3)
+                setRelation.Text = "Positive";
+            else
+                setRelation.Text = "Neutral";
+        }
+    }
+
+    /// <summary> TBD: Edit Page Button Handler. </summary>
+    public void EditPageButtons(int buttonID)
+    {
+        switch (buttonID)
+        {
+            case 0: // Accept Change
+                // Change the relation
+                vp.AlterGrid(ep.relationLevels[ep.setRelationButton.Selected]);
+                vp.PaintGrid();
+
+                // Return to the view menu
+                ep.Visible(false);
+                vp.Visible(true);
+                break;
+            case 1: // Exit
+                // Return to the view menu
+                ep.Visible(false);
+                vp.Visible(true);
+                break;
+            case 2: // Randomize
+                var removeRand = new Random();
+                ep.setRelationButton.Selected = removeRand.Next(ep.relationLevels.Length);
+                ep.LoadDescription();
+                break;
+        }
+    }
+
+    /// <summary> Edit Page - Set Relation Option Button. </summary>
+    public void EditPageOptionChanged(int _)
+    {
+        ep.LoadDescription();
     }
 
     // Declare Pages
@@ -345,7 +413,12 @@ public partial class RelationScript : Control
         ep.self = GetNode<Control>("EditMenu");
         ep.personaA = GetNode<Label>("EditMenu/Options/PersonaGrid/HeaderA");
         ep.personaB = GetNode<Label>("EditMenu/Options/PersonaGrid/HeaderB");
+        ep.aspectsA = GetNode<Label>("EditMenu/Options/PersonaGrid/AspectsA/Label");
+        ep.aspectsB = GetNode<Label>("EditMenu/Options/PersonaGrid/AspectsB/Label");
         ep.relationLabel = GetNode<Label>("EditMenu/Options/CurrentHeader");
+        ep.setRelationButton = GetNode<OptionButton>("EditMenu/Options/EditMenu/Options");
+        ep.setRelation = GetNode<Label>("EditMenu/Options/EditMenu/Description/Label");
+        ep.setEditPage();
 
         // Run Initial ViewPage Functions
         vp.ReadyGrid();

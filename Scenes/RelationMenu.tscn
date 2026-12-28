@@ -106,7 +106,7 @@ offset_bottom = 200.0
 
 [node name="PersonaGrid" type="GridContainer" parent="EditMenu/Options" unique_id=1498738819]
 layout_mode = 2
-theme_override_constants/h_separation = 0
+theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 0
 columns = 2
 
@@ -121,7 +121,7 @@ text = "Aspects"
 label_settings = SubResource("LabelSettings_58670")
 
 [node name="AspectsA" type="ScrollContainer" parent="EditMenu/Options/PersonaGrid" unique_id=1936117602]
-custom_minimum_size = Vector2(500, 100)
+custom_minimum_size = Vector2(495, 100)
 layout_mode = 2
 
 [node name="Label" type="Label" parent="EditMenu/Options/PersonaGrid/AspectsA" unique_id=2091391022]
@@ -129,7 +129,7 @@ layout_mode = 2
 text = "Ipsum"
 
 [node name="AspectsB" type="ScrollContainer" parent="EditMenu/Options/PersonaGrid" unique_id=183695595]
-custom_minimum_size = Vector2(500, 100)
+custom_minimum_size = Vector2(495, 100)
 layout_mode = 2
 
 [node name="Label" type="Label" parent="EditMenu/Options/PersonaGrid/AspectsB" unique_id=270715599]
@@ -200,3 +200,7 @@ metadata/_edit_use_anchors_ = true
 [connection signal="pressed" from="ViewMenu/ButtonContainer/Randomize" to="." method="ViewPageButtons" binds= [0]]
 [connection signal="pressed" from="ViewMenu/ButtonContainer/Edit" to="." method="ViewPageButtons" binds= [1]]
 [connection signal="pressed" from="ViewMenu/ButtonContainer/Exit" to="." method="ViewPageButtons" binds= [2]]
+[connection signal="pressed" from="EditMenu/Options/EditMenu/Random" to="." method="EditPageButtons" binds= [2]]
+[connection signal="item_selected" from="EditMenu/Options/EditMenu/Options" to="." method="EditPageOptionChanged"]
+[connection signal="pressed" from="EditMenu/ButtonContainer/Accept" to="." method="EditPageButtons" binds= [0]]
+[connection signal="pressed" from="EditMenu/ButtonContainer/Exit" to="." method="EditPageButtons" binds= [1]]

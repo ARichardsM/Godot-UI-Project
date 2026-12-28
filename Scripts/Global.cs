@@ -71,6 +71,18 @@ public partial class Global : Node
             return output;
         }
 
+        public string outputTraits()
+        {
+            string output = "";
+
+            // Stringify traits
+            for (int i = 0; i < traits.Count; i++)
+                output += traits[i].key + ": " + traits[i].val + "\n";
+
+            // Output string
+            return output;
+        }
+
         public void Add(string key, string val)
         {
             traits.Add(new Global.trait(key, val));

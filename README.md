@@ -35,11 +35,13 @@ The Godot UI Project is a project focused on integrating previous work, includin
 
 ## Current Objectives
 
-- [ ] Integrate Relation Tracker
+- [ ] Integrate Stables
+	- [ ] Stable Aspects
+	- [ ] Stable Rankings
 
 ## Version Goals
 
-- [ ] Integrate Relation Tracker
+- [X] Integrate Relation Tracker
 - [ ] Integrate Stables
 	- [ ] Stable Aspects
 	- [ ] Stable Rankings
